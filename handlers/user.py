@@ -139,7 +139,7 @@ async def process_buy_reward(callback: CallbackQuery):
     )
     await callback.answer()
 
-@user_router.message(F.text == "📜 Изитория бонусов" or F.text == "📜 Історія бонусів")
+@user_router.message(F.text.in_({"📜 Історія бонусів", "📜 История бонусов"}))
 async def process_tx_history(message: Message):
     history = await db_req.get_transactions_history(message.from_user.id)
     
